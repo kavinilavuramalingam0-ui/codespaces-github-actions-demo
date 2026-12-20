@@ -1,0 +1,34 @@
+name: Static Website CI     #name of the workflow (Continous Integration)
+
+on:
+  push:
+    branches:
+      - main    #whenever there is a change in the branch main, when the workflow has to be triggered
+
+  pull_request:
+    branches:
+      - main
+#workflow
+jobs:   #jobs
+  validate:
+    name: Validate Static Website
+    runs-on: ubuntu-latest  #os that you're going to work
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check website file
+        run: |
+          test -f index.html
+          echo "Website file found successfully!"
+
+      - name: Validate HTML structure
+        run: |
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+          echo "HTML validation passed!"   
+#echo - print statement
+#grep
+      - name: Finish
+        run: echo "Website validation completed successfully!"
